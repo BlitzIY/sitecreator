@@ -3,34 +3,23 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Briefing E-commerce | Planejamento Profissional</title>
+    <title>Briefing E-commerce | Guia Interativo</title>
     
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
     <script src="https://unpkg.com/@phosphor-icons/web"></script>
 
     <style>
         :root {
-            /* Paleta Premium */
-            --primary: #4f46e5;       /* Indigo 600 */
-            --primary-hover: #4338ca; /* Indigo 700 */
-            --primary-light: #e0e7ff; /* Indigo 100 */
-            
-            --bg-body: #f3f4f6;       
+            --primary: #4f46e5;
+            --primary-hover: #4338ca;
+            --primary-light: #eef2ff;
+            --bg-body: #f8fafc;
             --bg-card: #ffffff;
-            
-            --text-main: #111827;     
-            --text-secondary: #6b7280; 
-            
-            --border-color: #e5e7eb;
-            --focus-ring: rgba(79, 70, 229, 0.25);
-            
-            --radius-sm: 8px;
+            --text-main: #1e293b;
+            --text-secondary: #64748b;
+            --border-color: #e2e8f0;
             --radius-md: 12px;
-            --radius-lg: 16px;
-            
             --shadow-sm: 0 1px 2px 0 rgba(0, 0, 0, 0.05);
-            --shadow-md: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
-            --shadow-lg: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
         }
 
         * { box-sizing: border-box; margin: 0; padding: 0; }
@@ -41,770 +30,660 @@
             font-family: 'Inter', sans-serif;
             line-height: 1.6;
             padding-bottom: 6rem;
-            -webkit-font-smoothing: antialiased;
         }
 
-        /* === HEADER COM GLASSMORPHISM === */
+        /* Header */
         .main-header {
-            background: rgba(255, 255, 255, 0.9);
+            background: rgba(255, 255, 255, 0.95);
             backdrop-filter: blur(10px);
             border-bottom: 1px solid var(--border-color);
-            position: sticky;
-            top: 0;
-            z-index: 1000;
-            padding: 1.5rem 0;
-            margin-bottom: 2.5rem;
+            position: sticky; top: 0; z-index: 100;
+            padding: 1.5rem 0; margin-bottom: 2rem;
         }
+        .container { max-width: 850px; margin: 0 auto; padding: 0 1.5rem; }
+        .header-content h1 { font-size: 1.5rem; color: var(--text-main); }
+        .header-content p { color: var(--text-secondary); font-size: 0.9rem; }
 
-        .container {
-            max-width: 900px;
-            margin: 0 auto;
-            padding: 0 1.5rem;
-        }
+        /* Barra de Progresso */
+        .progress-container { margin: 1rem 0; }
+        .progress-track { height: 8px; background: var(--border-color); border-radius: 99px; overflow: hidden; }
+        .progress-fill { height: 100%; background: var(--primary); width: 0%; transition: width 0.4s ease; }
+        .progress-info { display: flex; justify-content: space-between; font-size: 0.8rem; font-weight: 600; color: var(--primary); margin-bottom: 5px;}
 
-        .header-content h1 {
-            font-size: 1.75rem;
-            font-weight: 700;
-            color: var(--text-main);
-            letter-spacing: -0.025em;
-        }
-
-        .header-content p { color: var(--text-secondary); margin-top: 0.25rem; }
-
-        /* === BARRA DE PROGRESSO === */
-        .progress-container { margin: 1.5rem 0 1rem; }
-        .progress-info {
-            display: flex;
-            justify-content: space-between;
-            font-size: 0.875rem;
-            font-weight: 600;
-            color: var(--primary);
-            margin-bottom: 0.5rem;
-        }
-
-        .progress-track {
-            height: 10px;
-            background: var(--border-color);
-            border-radius: 99px;
-            overflow: hidden;
-        }
-
-        .progress-fill {
-            height: 100%;
-            background: linear-gradient(90deg, var(--primary) 0%, #818cf8 100%);
-            width: 0%;
-            transition: width 0.4s cubic-bezier(0.4, 0, 0.2, 1);
-            border-radius: 99px;
-        }
-
-        .header-actions { display: flex; gap: 0.75rem; margin-top: 1rem; }
-
-        /* === CARTÕES / SEÇÕES === */
+        /* Cards */
         .section-card {
             background: var(--bg-card);
             border-radius: var(--radius-md);
             box-shadow: var(--shadow-sm);
+            border: 1px solid var(--border-color);
             margin-bottom: 1.5rem;
-            transition: all 0.3s ease;
-            border: 1px solid transparent;
+            overflow: hidden;
         }
-
-        .section-card:hover { box-shadow: var(--shadow-md); transform: translateY(-2px); }
 
         summary {
-            list-style: none;
-            padding: 1.5rem;
+            padding: 1.25rem 1.5rem;
             cursor: pointer;
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            font-weight: 600;
-            color: var(--text-main);
+            display: flex; align-items: center; justify-content: space-between;
+            font-weight: 600; list-style: none;
         }
         summary::-webkit-details-marker { display: none; }
-
-        .section-title { display: flex; align-items: center; gap: 1rem; font-size: 1.125rem; }
-
+        details[open] summary { border-bottom: 1px solid var(--border-color); background: #fcfcfc; }
+        
         .step-icon {
-            width: 32px; height: 32px;
-            background: var(--primary-light);
-            color: var(--primary);
-            border-radius: 50%;
-            display: flex; align-items: center; justify-content: center;
-            font-size: 0.9rem; font-weight: 700;
+            width: 28px; height: 28px; background: var(--primary-light); color: var(--primary);
+            border-radius: 50%; display: flex; align-items: center; justify-content: center;
+            font-size: 0.85rem; font-weight: 700; margin-right: 10px;
         }
+        .section-title { display: flex; align-items: center; }
 
-        .toggle-icon { transition: transform 0.3s ease; color: var(--text-secondary); }
-        details[open] .toggle-icon { transform: rotate(180deg); color: var(--primary); }
-        details[open] { border-color: var(--primary-light); ring: 2px solid var(--primary-light); }
+        .section-content { padding: 1.5rem; animation: slideDown 0.3s ease-out; }
 
-        .section-content {
-            padding: 0 1.5rem 2rem 1.5rem;
-            border-top: 1px solid var(--border-color);
-            margin-top: -0.5rem;
-            padding-top: 1.5rem;
-            animation: slideDown 0.3s ease-out;
-        }
-
-        @keyframes slideDown {
-            from { opacity: 0; transform: translateY(-10px); }
-            to { opacity: 1; transform: translateY(0); }
-        }
-
-        /* === FORMULÁRIOS === */
-        .form-grid {
-            display: grid;
-            grid-template-columns: 1fr 1fr;
-            gap: 1.5rem;
-            margin-bottom: 1.5rem;
-        }
-        @media (max-width: 640px) { .form-grid { grid-template-columns: 1fr; } }
-
-        .form-group { margin-bottom: 1.25rem; width: 100%; }
-
-        label {
-            display: block;
-            font-size: 0.875rem;
-            font-weight: 500;
-            margin-bottom: 0.5rem;
-            color: var(--text-main);
-        }
-
-        input[type="text"], input[type="number"], input[type="email"], select, textarea {
-            width: 100%;
-            padding: 0.875rem 1rem;
-            border: 1px solid var(--border-color);
-            border-radius: var(--radius-sm);
-            font-size: 0.95rem;
-            background: #f9fafb;
-            transition: all 0.2s;
-            color: var(--text-main);
-            font-family: 'Inter', sans-serif;
-        }
-
-        input:hover, textarea:hover, select:hover { background: #fff; border-color: #cbd5e1; }
-        input:focus, textarea:focus, select:focus {
-            outline: none; background: #fff; border-color: var(--primary);
-            box-shadow: 0 0 0 4px var(--focus-ring);
-        }
-
-        /* === CHECKBOXES ESTILIZADOS === */
-        .checkbox-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
-            gap: 1rem;
-        }
-
-        .checkbox-card {
-            position: relative;
-            display: flex;
-            align-items: center;
+        /* === NOVOS ESTILOS: OBJETIVO E HELPER TEXT === */
+        
+        /* Box de Objetivo da Seção */
+        .objective-box {
+            background-color: #f0f9ff;
+            border-left: 4px solid #0ea5e9;
             padding: 1rem;
-            background: #fff;
-            border: 1px solid var(--border-color);
-            border-radius: var(--radius-sm);
-            cursor: pointer;
-            transition: all 0.2s;
-        }
-
-        .checkbox-card:hover { border-color: var(--primary); background: var(--primary-light); }
-
-        .checkbox-card input[type="checkbox"], .checkbox-card input[type="radio"] {
-            appearance: none; -webkit-appearance: none;
-            width: 1.25rem; height: 1.25rem;
-            border: 2px solid #d1d5db; border-radius: 4px;
-            margin-right: 0.75rem;
-            display: grid; place-content: center;
-            transition: all 0.2s;
-            background: white; /* Fix para background cinza do input genérico */
-            flex-shrink: 0;
-        }
-        
-        .checkbox-card input[type="radio"] { border-radius: 50%; }
-
-        .checkbox-card input:checked { background-color: var(--primary); border-color: var(--primary); }
-        
-        /* Pseudo-elemento Checkmark */
-        .checkbox-card input[type="checkbox"]:checked::before {
-            content: ""; width: 0.65em; height: 0.65em;
-            box-shadow: inset 1em 1em white;
-            transform-origin: center;
-            clip-path: polygon(14% 44%, 0 65%, 50% 100%, 100% 16%, 80% 0%, 43% 62%);
-        }
-        /* Pseudo-elemento Radio Dot */
-        .checkbox-card input[type="radio"]:checked::before {
-            content: ""; width: 0.65em; height: 0.65em;
-            background: white; border-radius: 50%;
-        }
-
-        /* === PRODUTO REPETÍVEL === */
-        .product-item {
-            background: #f8fafc;
-            border: 1px dashed #cbd5e1;
-            border-radius: var(--radius-md);
-            padding: 1.5rem;
+            border-radius: 4px;
             margin-bottom: 1.5rem;
-            position: relative;
+            font-size: 0.9rem;
+            color: #0c4a6e;
         }
-        .remove-product {
-            position: absolute; top: -10px; right: -10px;
-            background: #ef4444; color: white;
-            width: 28px; height: 28px;
-            border-radius: 50%; border: none; cursor: pointer;
-            box-shadow: var(--shadow-md);
+        .objective-box strong { display: block; margin-bottom: 0.25rem; color: #0284c7; }
+
+        /* Texto de apoio abaixo do input */
+        .field-help {
+            display: block;
+            font-size: 0.8rem;
+            color: var(--text-secondary);
+            margin-top: 0.35rem;
+            line-height: 1.3;
+        }
+        .field-help-list {
+            margin-top: 0.25rem;
+            padding-left: 1.2rem;
+            font-size: 0.8rem;
+            color: var(--text-secondary);
+        }
+
+        /* Formulários */
+        .form-group { margin-bottom: 1.5rem; }
+        .form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem; }
+        @media(max-width: 600px) { .form-grid { grid-template-columns: 1fr; } }
+
+        label { display: block; font-weight: 500; font-size: 0.9rem; margin-bottom: 0.5rem; color: var(--text-main); }
+        
+        input[type="text"], input[type="number"], select, textarea, input[type="file"] {
+            width: 100%; padding: 0.75rem;
+            border: 1px solid var(--border-color); border-radius: 8px;
+            font-family: inherit; font-size: 0.95rem;
+            transition: all 0.2s;
+        }
+        input:focus, textarea:focus, select:focus {
+            outline: none; border-color: var(--primary); box-shadow: 0 0 0 3px var(--primary-light);
+        }
+
+        /* Checkboxes */
+        .checkbox-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 1rem; }
+        .checkbox-card {
+            display: flex; align-items: flex-start; padding: 0.75rem;
+            border: 1px solid var(--border-color); border-radius: 8px;
+            cursor: pointer; transition: 0.2s;
+        }
+        .checkbox-card:hover { border-color: var(--primary); background: var(--primary-light); }
+        .checkbox-card input { margin-top: 0.25rem; margin-right: 0.75rem; accent-color: var(--primary); }
+        .cb-content strong { display: block; font-size: 0.9rem; color: var(--text-main); }
+        .cb-content span { display: block; font-size: 0.75rem; color: var(--text-secondary); margin-top: 2px; }
+
+        /* Produtos Repetíveis */
+        .product-item {
+            background: #f8fafc; border: 1px dashed var(--border-color);
+            padding: 1.5rem; border-radius: 8px; margin-bottom: 1rem; position: relative;
+        }
+        .remove-prod {
+            position: absolute; top: 10px; right: 10px; border: none; background: #fee2e2;
+            color: #ef4444; width: 30px; height: 30px; border-radius: 50%; cursor: pointer;
             display: flex; align-items: center; justify-content: center;
         }
 
-        /* === BOTÕES === */
-        .btn {
-            display: inline-flex; align-items: center; justify-content: center;
-            padding: 0.75rem 1.5rem; font-weight: 500;
-            border-radius: var(--radius-sm); cursor: pointer;
-            transition: all 0.2s; font-size: 0.95rem; border: none; gap: 0.5rem;
-        }
-        .btn-primary { background: var(--primary); color: white; box-shadow: 0 4px 6px -1px rgba(79, 70, 229, 0.3); }
-        .btn-primary:hover { background: var(--primary-hover); transform: translateY(-1px); }
-        .btn-secondary { background: white; border: 1px solid var(--border-color); color: var(--text-main); }
-        .btn-secondary:hover { background: #f9fafb; border-color: #cbd5e1; }
-        .btn-danger { background: #fee2e2; color: #b91c1c; }
-        .btn-danger:hover { background: #fecaca; }
-        .btn-outline { width: 100%; background: transparent; border: 2px dashed var(--primary); color: var(--primary); padding: 1rem; margin-top: 1rem; }
-        .btn-outline:hover { background: var(--primary-light); }
+        /* Botões */
+        .btn { padding: 0.75rem 1.5rem; border-radius: 8px; font-weight: 600; cursor: pointer; border: none; gap: 0.5rem; display: inline-flex; align-items: center; }
+        .btn-primary { background: var(--primary); color: white; }
+        .btn-secondary { background: white; border: 1px solid var(--border-color); }
+        .btn-outline { background: transparent; border: 2px dashed var(--primary); color: var(--primary); width: 100%; justify-content: center; margin-top: 1rem;}
+        
+        .footer-actions { display: flex; justify-content: flex-end; gap: 1rem; margin-top: 3rem; }
 
-        .form-actions-footer {
-            background: white; padding: 1.5rem;
-            border-radius: var(--radius-md); box-shadow: var(--shadow-lg);
-            display: flex; justify-content: flex-end; gap: 1rem; margin-top: 3rem;
-        }
-
+        @keyframes slideDown { from { opacity: 0; transform: translateY(-10px); } to { opacity: 1; transform: translateY(0); } }
+        
         @media print {
-            .main-header { position: static; box-shadow: none; background: none; padding: 0; margin-bottom: 1rem; }
-            .header-actions, .progress-container, .btn, .remove-product { display: none !important; }
-            .section-card { box-shadow: none; border: 1px solid #000; break-inside: avoid; margin-bottom: 1cm; }
-            details[open] { border: none; ring: none; }
-            .section-content { display: block !important; padding: 1rem; border: none; }
-            body { background: white; padding-bottom: 0; }
-            input, textarea, select { border: none; border-bottom: 1px solid #ccc; background: none; padding-left: 0; resize: none; }
-            .checkbox-grid { display: block; }
-            .checkbox-card { border: none; padding: 0.2rem 0; }
+            .main-header, .btn, .progress-container, .objective-box { display: none !important; }
+            .section-card { border: none; box-shadow: none; margin-bottom: 2rem; break-inside: avoid; }
+            details[open] summary { border: none; padding-left: 0; font-size: 1.2rem; }
+            .section-content { padding: 0; }
+            input, textarea, select { border: none; border-bottom: 1px solid #ccc; padding-left: 0; background: none; }
+            .field-help, .field-help-list { display: none; } /* Esconde dicas na impressão para limpar visual */
         }
     </style>
 </head>
 <body>
 
-    <header class="main-header">
-        <div class="container">
-            <div class="header-content">
-                <h1>Briefing E-commerce</h1>
-                <p>Ferramenta de coleta de requisitos para lojas virtuais de alta performance.</p>
-            </div>
-            
-            <div class="progress-container">
-                <div class="progress-info">
-                    <span>Progresso do Briefing</span>
-                    <span id="progress-text">0%</span>
-                </div>
-                <div class="progress-track">
-                    <div id="progress-bar" class="progress-fill"></div>
-                </div>
-            </div>
-            
-            <div class="header-actions">
-                <button type="button" id="btn-save" class="btn btn-secondary"><i class="ph ph-floppy-disk"></i> Salvar Rascunho</button>
-                <button type="button" id="btn-reset" class="btn btn-danger"><i class="ph ph-trash"></i> Limpar</button>
-            </div>
+<header class="main-header">
+    <div class="container">
+        <div class="header-content">
+            <h1>Briefing E-commerce Interativo</h1>
+            <p>Preencha os dados para estruturarmos sua loja. Passe o mouse nos campos para dicas.</p>
         </div>
-    </header>
+        <div class="progress-container">
+            <div class="progress-info"><span>Progresso</span><span id="prog-text">0%</span></div>
+            <div class="progress-track"><div id="prog-bar" class="progress-fill"></div></div>
+        </div>
+        <div style="display:flex; gap:10px;">
+            <button id="btn-save" class="btn btn-secondary"><i class="ph ph-floppy-disk"></i> Salvar</button>
+            <button id="btn-clear" class="btn btn-secondary" style="color:#ef4444; border-color:#fca5a5;"><i class="ph ph-trash"></i> Limpar</button>
+        </div>
+    </div>
+</header>
 
-    <main class="container">
-        <form id="briefingForm">
-            
-            <details open class="section-card">
-                <summary>
-                    <div class="section-title"><span class="step-icon">1</span>Informações do Negócio</div>
-                    <i class="ph ph-caret-down toggle-icon"></i>
-                </summary>
-                <div class="section-content">
+<main class="container">
+    <form id="briefingForm">
+
+        <details open class="section-card">
+            <summary>
+                <div class="section-title"><span class="step-icon">1</span> Informações do Negócio</div>
+                <i class="ph ph-caret-down"></i>
+            </summary>
+            <div class="section-content">
+                
+                <div class="form-group">
+                    <label>Nome da Marca *</label>
+                    <input type="text" name="biz_name" required placeholder="Ex: Urban Style">
+                    <small class="field-help">Nome oficial que aparecerá no site, domínio e redes sociais.</small>
+                </div>
+
+                <div class="form-grid">
                     <div class="form-group">
-                        <label>Nome da Marca *</label>
-                        <input type="text" name="biz_name" required placeholder="Ex: Urban Style">
-                    </div>
-                    <div class="form-grid">
-                        <div class="form-group">
-                            <label>Slogan</label>
-                            <input type="text" name="biz_slogan" placeholder="Ex: Vista sua essência">
-                        </div>
-                        <div class="form-group">
-                            <label>Logo (Upload)</label>
-                            <input type="file" name="biz_logo" accept="image/*" class="file-input">
-                        </div>
-                    </div>
-                    <div class="form-group">
-                        <label>História da Marca</label>
-                        <textarea name="biz_story" rows="3" placeholder="Breve resumo..."></textarea>
-                    </div>
-                    <div class="form-grid">
-                        <div class="form-group">
-                            <label>Público-alvo</label>
-                            <input type="text" name="biz_target" placeholder="Ex: Jovens de 18-25 anos...">
-                        </div>
-                        <div class="form-group">
-                            <label>Modelo de Negócio</label>
-                            <select name="biz_type">
-                                <option value="propria">Marca Própria</option>
-                                <option value="revenda">Revenda / Multimarcas</option>
-                                <option value="dropshipping">Dropshipping</option>
-                            </select>
-                        </div>
-                    </div>
-                </div>
-            </details>
-
-            <details class="section-card">
-                <summary>
-                    <div class="section-title"><span class="step-icon">2</span>Catálogo de Produtos</div>
-                    <i class="ph ph-caret-down toggle-icon"></i>
-                </summary>
-                <div class="section-content">
-                    <p style="color:var(--text-secondary); margin-bottom:1rem; font-size:0.9rem;">
-                        Cadastre exemplos para entendermos a estrutura dos dados.
-                    </p>
-                    <div id="products-container"></div>
-                    <button type="button" id="add-product-btn" class="btn btn-outline">
-                        <i class="ph ph-plus-circle"></i> Adicionar Produto Exemplo
-                    </button>
-                </div>
-            </details>
-
-            <details class="section-card">
-                <summary>
-                    <div class="section-title"><span class="step-icon">3</span>Funcionalidades</div>
-                    <i class="ph ph-caret-down toggle-icon"></i>
-                </summary>
-                <div class="section-content">
-                    <div class="checkbox-grid">
-                        <label class="checkbox-card"><input type="checkbox" name="func_cart" checked> Carrinho</label>
-                        <label class="checkbox-card"><input type="checkbox" name="func_checkout" checked> Checkout</label>
-                        <label class="checkbox-card"><input type="checkbox" name="func_login" checked> Login/Cadastro</label>
-                        <label class="checkbox-card"><input type="checkbox" name="func_shipping"> Frete Auto</label>
-                        <label class="checkbox-card"><input type="checkbox" name="func_coupon"> Cupons</label>
-                        <label class="checkbox-card"><input type="checkbox" name="func_wishlist"> Wishlist</label>
-                        <label class="checkbox-card"><input type="checkbox" name="func_reviews"> Avaliações</label>
-                        <label class="checkbox-card"><input type="checkbox" name="func_filters"> Filtros</label>
-                        <label class="checkbox-card"><input type="checkbox" name="func_search"> Busca Inteligente</label>
-                    </div>
-                </div>
-            </details>
-
-            <details class="section-card">
-                <summary>
-                    <div class="section-title"><span class="step-icon">4</span>Pagamentos</div>
-                    <i class="ph ph-caret-down toggle-icon"></i>
-                </summary>
-                <div class="section-content">
-                    <div class="checkbox-grid">
-                        <label class="checkbox-card"><input type="checkbox" name="pay_pix"> Pix</label>
-                        <label class="checkbox-card"><input type="checkbox" name="pay_card"> Cartão de Crédito</label>
-                        <label class="checkbox-card"><input type="checkbox" name="pay_boleto"> Boleto</label>
-                    </div>
-                    <div class="form-group" style="margin-top: 1rem;">
-                        <label>Gateway de Pagamento Preferido</label>
-                        <input type="text" name="pay_gateway" placeholder="Ex: Mercado Pago, Stripe, Pagar.me">
-                    </div>
-                </div>
-            </details>
-
-            <details class="section-card">
-                <summary>
-                    <div class="section-title"><span class="step-icon">5</span>Entrega & Logística</div>
-                    <i class="ph ph-caret-down toggle-icon"></i>
-                </summary>
-                <div class="section-content">
-                    <div class="checkbox-grid">
-                        <label class="checkbox-card"><input type="checkbox" name="ship_correios"> Correios</label>
-                        <label class="checkbox-card"><input type="checkbox" name="ship_transport"> Transportadora</label>
-                        <label class="checkbox-card"><input type="checkbox" name="ship_pickup"> Retirada Local</label>
-                        <label class="checkbox-card"><input type="checkbox" name="ship_motoboy"> Motoboy (Local)</label>
-                    </div>
-                    <div class="form-group" style="margin-top: 1rem;">
-                        <label>Política de Frete Grátis</label>
-                        <input type="text" name="ship_free_cond" placeholder="Ex: Acima de R$ 299,00">
-                    </div>
-                </div>
-            </details>
-
-            <details class="section-card">
-                <summary>
-                    <div class="section-title"><span class="step-icon">6</span>Design & Identidade</div>
-                    <i class="ph ph-caret-down toggle-icon"></i>
-                </summary>
-                <div class="section-content">
-                    <div class="form-grid">
-                        <div class="form-group">
-                            <label>Cor Primária</label>
-                            <div style="display: flex; align-items: center; gap: 10px;">
-                                <input type="color" name="design_color" value="#4f46e5" style="height: 45px; width: 60px; border:none; padding:0; cursor:pointer;">
-                                <span style="font-size:0.9rem; color:var(--text-secondary);">Escolher cor</span>
-                            </div>
-                        </div>
-                        <div class="form-group">
-                            <label>Estilo Visual</label>
-                            <select name="design_style">
-                                <option value="minimalista">Minimalista / Clean</option>
-                                <option value="moderno">Moderno / Bold</option>
-                                <option value="classico">Clássico / Elegante</option>
-                                <option value="divertido">Colorido / Jovem</option>
-                            </select>
-                        </div>
+                        <label>Logo</label>
+                        <input type="file" name="biz_logo" accept="image/*">
+                        <small class="field-help">Você tem o logo em PNG/SVG? Se não, precisaremos criar.</small>
                     </div>
                     <div class="form-group">
-                        <label>Referências (Sites que admira)</label>
-                        <textarea name="design_refs" placeholder="Cole links aqui..."></textarea>
+                        <label>Slogan (Opcional)</label>
+                        <input type="text" name="biz_slogan" placeholder="Ex: Vista sua essência">
+                        <small class="field-help">Frase curta que resume a promessa da marca.</small>
                     </div>
                 </div>
-            </details>
 
-            <details class="section-card">
-                <summary>
-                    <div class="section-title"><span class="step-icon">7</span>Experiência Mobile</div>
-                    <i class="ph ph-caret-down toggle-icon"></i>
-                </summary>
-                <div class="section-content">
-                    <div class="checkbox-grid">
-                        <label class="checkbox-card"><input type="checkbox" name="mob_first" checked> Mobile-First Design</label>
-                        <label class="checkbox-card"><input type="checkbox" name="mob_buttons"> Botões de Ação Grandes</label>
-                        <label class="checkbox-card"><input type="checkbox" name="mob_sticky"> Botão Comprar Fixo</label>
-                        <label class="checkbox-card"><input type="checkbox" name="mob_simplified"> Checkout Simplificado</label>
+                <div class="form-group">
+                    <label>História da Marca (Sobre Nós)</label>
+                    <textarea name="biz_story" rows="4" placeholder="Como surgiu, propósito, valores..."></textarea>
+                    <div class="field-help">
+                        O texto deve conter:
+                        <ul class="field-help-list">
+                            <li>Como a marca surgiu</li>
+                            <li>Qual problema resolve</li>
+                            <li>Valores e propósito</li>
+                        </ul>
                     </div>
                 </div>
-            </details>
 
-            <details class="section-card">
-                <summary>
-                    <div class="section-title"><span class="step-icon">8</span>Estrutura de Páginas</div>
-                    <i class="ph ph-caret-down toggle-icon"></i>
-                </summary>
-                <div class="section-content">
-                    <div class="checkbox-grid">
-                        <label class="checkbox-card"><input type="checkbox" name="page_home" checked disabled> Home</label>
-                        <label class="checkbox-card"><input type="checkbox" name="page_store" checked disabled> Loja/Catálogo</label>
-                        <label class="checkbox-card"><input type="checkbox" name="page_product" checked disabled> Produto</label>
-                        <label class="checkbox-card"><input type="checkbox" name="page_about"> Sobre Nós</label>
-                        <label class="checkbox-card"><input type="checkbox" name="page_contact"> Contato</label>
-                        <label class="checkbox-card"><input type="checkbox" name="page_faq"> FAQ (Dúvidas)</label>
-                        <label class="checkbox-card"><input type="checkbox" name="page_blog"> Blog</label>
-                        <label class="checkbox-card"><input type="checkbox" name="page_policy" checked> Políticas & LGPD</label>
-                    </div>
-                </div>
-            </details>
-
-            <details class="section-card">
-                <summary>
-                    <div class="section-title"><span class="step-icon">9</span>Segurança</div>
-                    <i class="ph ph-caret-down toggle-icon"></i>
-                </summary>
-                <div class="section-content">
-                    <div class="checkbox-grid">
-                        <label class="checkbox-card"><input type="checkbox" name="sec_ssl" checked> Certificado SSL</label>
-                        <label class="checkbox-card"><input type="checkbox" name="sec_lgpd" checked> Adequação LGPD</label>
-                        <label class="checkbox-card"><input type="checkbox" name="sec_backup"> Rotina de Backups</label>
-                        <label class="checkbox-card"><input type="checkbox" name="sec_antispam"> Proteção Anti-spam</label>
-                    </div>
-                </div>
-            </details>
-
-            <details class="section-card">
-                <summary>
-                    <div class="section-title"><span class="step-icon">10</span>Marketing & Integrações</div>
-                    <i class="ph ph-caret-down toggle-icon"></i>
-                </summary>
-                <div class="section-content">
-                    <div class="checkbox-grid">
-                        <label class="checkbox-card"><input type="checkbox" name="mkt_insta"> Instagram Shopping</label>
-                        <label class="checkbox-card"><input type="checkbox" name="mkt_whatsapp"> Botão WhatsApp</label>
-                        <label class="checkbox-card"><input type="checkbox" name="mkt_pixel"> Facebook Pixel</label>
-                        <label class="checkbox-card"><input type="checkbox" name="mkt_analytics"> Google Analytics</label>
-                        <label class="checkbox-card"><input type="checkbox" name="mkt_seo"> Otimização SEO Básica</label>
-                        <label class="checkbox-card"><input type="checkbox" name="mkt_mail"> Captura de E-mail</label>
-                    </div>
-                </div>
-            </details>
-
-            <details class="section-card">
-                <summary>
-                    <div class="section-title"><span class="step-icon">11</span>Infraestrutura</div>
-                    <i class="ph ph-caret-down toggle-icon"></i>
-                </summary>
-                <div class="section-content">
+                <div class="form-grid">
                     <div class="form-group">
-                        <label>Situação do Domínio (www)</label>
-                        <div class="checkbox-grid">
-                            <label class="checkbox-card"><input type="radio" name="infra_domain" value="has"> Já possuo</label>
-                            <label class="checkbox-card"><input type="radio" name="infra_domain" value="need"> Preciso registrar</label>
-                        </div>
+                        <label>Público-alvo</label>
+                        <textarea name="biz_target" rows="3" placeholder="Idade, gênero, estilo..."></textarea>
+                        <small class="field-help">Defina idade (ex: 18-30), gênero, estilo (urbano, premium) e classe social.</small>
                     </div>
                     <div class="form-group">
-                        <label>Hospedagem</label>
-                        <div class="checkbox-grid">
-                            <label class="checkbox-card"><input type="radio" name="infra_host" value="has"> Já possuo</label>
-                            <label class="checkbox-card"><input type="radio" name="infra_host" value="need"> Preciso contratar</label>
-                        </div>
+                        <label>Tipo de Negócio</label>
+                        <select name="biz_type">
+                            <option value="propria">Marca Própria (Foco em branding)</option>
+                            <option value="revenda">Revenda (Foco em produto/preço)</option>
+                        </select>
+                        <small class="field-help">Marca própria exige mais trabalho de marca; Revenda foca em variedade.</small>
                     </div>
                 </div>
-            </details>
+            </div>
+        </details>
 
-            <details class="section-card">
-                <summary>
-                    <div class="section-title"><span class="step-icon">12</span>Pós-Lançamento</div>
-                    <i class="ph ph-caret-down toggle-icon"></i>
-                </summary>
-                <div class="section-content">
-                    <div class="checkbox-grid">
-                        <label class="checkbox-card"><input type="checkbox" name="maint_training"> Treinamento da Equipe</label>
-                        <label class="checkbox-card"><input type="checkbox" name="maint_support"> Suporte Mensal</label>
-                        <label class="checkbox-card"><input type="checkbox" name="maint_update"> Cadastro de Produtos</label>
-                    </div>
+        <details class="section-card">
+            <summary>
+                <div class="section-title"><span class="step-icon">2</span> Catálogo de Produtos</div>
+                <i class="ph ph-caret-down"></i>
+            </summary>
+            <div class="section-content">
+                <div class="objective-box">
+                    <strong>Objetivo:</strong> Garantir que TODOS os dados do produto (fotos, descrições, estoque) existam antes de iniciar o site.
                 </div>
-            </details>
-
-            <details class="section-card">
-                <summary>
-                    <div class="section-title"><span class="step-icon">13</span>Aprovação Final</div>
-                    <i class="ph ph-caret-down toggle-icon"></i>
-                </summary>
-                <div class="section-content">
-                    <div class="form-group">
-                        <label>Observações Finais ou Expectativas</label>
-                        <textarea name="final_notes" rows="4" placeholder="Algum detalhe importante que não perguntamos?"></textarea>
-                    </div>
-                    <div class="checkbox-grid">
-                        <label class="checkbox-card">
-                            <input type="checkbox" name="final_agreement" required>
-                            Declaro que as informações acima são base para o orçamento inicial.
-                        </label>
-                    </div>
-                </div>
-            </details>
-
-            <div class="form-actions-footer">
-                <button type="button" id="btn-export-json" class="btn btn-secondary">
-                    <i class="ph ph-code"></i> Exportar JSON
-                </button>
-                <button type="button" id="btn-export-pdf" class="btn btn-primary">
-                    <i class="ph ph-file-pdf"></i> Gerar PDF / Imprimir
+                
+                <div id="products-container"></div>
+                
+                <button type="button" id="add-prod-btn" class="btn btn-outline">
+                    <i class="ph ph-plus-circle"></i> Adicionar Produto Exemplo
                 </button>
             </div>
+        </details>
 
-        </form>
-    </main>
+        <details class="section-card">
+            <summary>
+                <div class="section-title"><span class="step-icon">3</span> Funcionalidades do Site</div>
+                <i class="ph ph-caret-down"></i>
+            </summary>
+            <div class="section-content">
+                <div class="objective-box">
+                    <strong>Objetivo:</strong> Definir o que o site FAZ. Quanto mais itens marcados, maior a complexidade do projeto.
+                </div>
+                <div class="checkbox-grid">
+                    <label class="checkbox-card">
+                        <input type="checkbox" name="func_cart" checked>
+                        <div class="cb-content"><strong>Carrinho</strong><span>Adicionar/remover itens</span></div>
+                    </label>
+                    <label class="checkbox-card">
+                        <input type="checkbox" name="func_checkout" checked>
+                        <div class="cb-content"><strong>Checkout</strong><span>Finalização do pedido</span></div>
+                    </label>
+                    <label class="checkbox-card">
+                        <input type="checkbox" name="func_login">
+                        <div class="cb-content"><strong>Login/Cadastro</strong><span>Área do cliente com histórico</span></div>
+                    </label>
+                    <label class="checkbox-card">
+                        <input type="checkbox" name="func_shipping">
+                        <div class="cb-content"><strong>Frete Auto</strong><span>Cálculo automático por CEP</span></div>
+                    </label>
+                    <label class="checkbox-card">
+                        <input type="checkbox" name="func_coupon">
+                        <div class="cb-content"><strong>Cupons</strong><span>Códigos promocionais</span></div>
+                    </label>
+                    <label class="checkbox-card">
+                        <input type="checkbox" name="func_wishlist">
+                        <div class="cb-content"><strong>Wishlist</strong><span>Lista de desejos/favoritos</span></div>
+                    </label>
+                    <label class="checkbox-card">
+                        <input type="checkbox" name="func_reviews">
+                        <div class="cb-content"><strong>Avaliações</strong><span>Estrelas e comentários</span></div>
+                    </label>
+                    <label class="checkbox-card">
+                        <input type="checkbox" name="func_filters">
+                        <div class="cb-content"><strong>Filtros</strong><span>Filtrar por preço, tamanho, cor</span></div>
+                    </label>
+                </div>
+            </div>
+        </details>
 
-    <script>
-        document.addEventListener('DOMContentLoaded', () => {
-            
-            // Elementos DOM
-            const form = document.getElementById('briefingForm');
-            const progressBar = document.getElementById('progress-bar');
-            const progressText = document.getElementById('progress-text');
-            const productsContainer = document.getElementById('products-container');
-            const STORAGE_KEY = 'ecommerce_briefing_data_v2';
-            
-            // === 1. Gerenciamento de Progresso ===
-            function updateProgress() {
-                const inputs = form.querySelectorAll('input, select, textarea');
-                let total = 0;
-                let filled = 0;
+        <details class="section-card">
+            <summary>
+                <div class="section-title"><span class="step-icon">4</span> Pagamentos</div>
+                <i class="ph ph-caret-down"></i>
+            </summary>
+            <div class="section-content">
+                <div class="objective-box">
+                    <strong>Objetivo:</strong> Definir como o dinheiro entra (Gateway e métodos).
+                </div>
+                <div class="checkbox-grid">
+                    <label class="checkbox-card">
+                        <input type="checkbox" name="pay_pix">
+                        <div class="cb-content"><strong>Pix</strong><span>Pagamento instantâneo</span></div>
+                    </label>
+                    <label class="checkbox-card">
+                        <input type="checkbox" name="pay_card">
+                        <div class="cb-content"><strong>Cartão Crédito</strong><span>Definir parcelamento depois</span></div>
+                    </label>
+                    <label class="checkbox-card">
+                        <input type="checkbox" name="pay_boleto">
+                        <div class="cb-content"><strong>Boleto</strong><span>Opcional (confirmação lenta)</span></div>
+                    </label>
+                </div>
+                <div class="form-group" style="margin-top:1rem;">
+                    <label>Gateway de Pagamento</label>
+                    <input type="text" name="pay_gateway" placeholder="Ex: Mercado Pago, Stripe, Pagar.me">
+                    <small class="field-help">A plataforma que processará as transações.</small>
+                </div>
+            </div>
+        </details>
 
-                inputs.forEach(input => {
-                    if (input.type === 'hidden' || input.type === 'button') return;
-                    
-                    // Tratamento especial para Checkbox/Radio
-                    if (input.type === 'checkbox' || input.type === 'radio') {
-                        // Contamos o grupo/input como 1 ponto no total
-                        total++; 
-                        if (input.checked) filled++;
-                        return;
-                    }
+        <details class="section-card">
+            <summary>
+                <div class="section-title"><span class="step-icon">5</span> Entrega e Logística</div>
+                <i class="ph ph-caret-down"></i>
+            </summary>
+            <div class="section-content">
+                <div class="objective-box">
+                    <strong>Objetivo:</strong> Definir como o produto chega ao cliente e regras de frete.
+                </div>
+                <div class="checkbox-grid">
+                    <label class="checkbox-card"><input type="checkbox" name="ship_correios"><div class="cb-content"><strong>Correios</strong><span>PAC / SEDEX</span></div></label>
+                    <label class="checkbox-card"><input type="checkbox" name="ship_transport"><div class="cb-content"><strong>Transportadora</strong><span>Melhor envio, Jadlog, etc</span></div></label>
+                    <label class="checkbox-card"><input type="checkbox" name="ship_pickup"><div class="cb-content"><strong>Retirada</strong><span>Se houver loja física</span></div></label>
+                </div>
+                <div class="form-group" style="margin-top:1rem;">
+                    <label>Regra de Frete Grátis</label>
+                    <input type="text" name="ship_free_rule" placeholder="Ex: Acima de R$ 299,00">
+                </div>
+            </div>
+        </details>
 
-                    // Campos de texto/select
-                    total++;
-                    if (input.value.trim() !== '') {
-                        filled++;
-                    }
-                });
-
-                // Ajuste matemático simples para evitar 0/0
-                const percent = total === 0 ? 0 : Math.round((filled / total) * 100);
-                
-                progressBar.style.width = `${percent}%`;
-                progressText.innerText = `${percent}%`;
-            }
-
-            // === 2. Repeater de Produtos (Com Novo Layout) ===
-            function createProductField(index) {
-                const div = document.createElement('div');
-                div.className = 'product-item';
-                // Template Literal atualizado com as classes CSS novas (form-grid, checkbox-card, etc)
-                div.innerHTML = `
-                    <button type="button" class="remove-product" title="Remover produto">
-                        <i class="ph ph-trash"></i>
-                    </button>
-                    
+        <details class="section-card">
+            <summary>
+                <div class="section-title"><span class="step-icon">6</span> Design e Identidade</div>
+                <i class="ph ph-caret-down"></i>
+            </summary>
+            <div class="section-content">
+                <div class="objective-box">
+                    <strong>Objetivo:</strong> O visual do site (cores, tipografia, layout).
+                </div>
+                <div class="form-grid">
                     <div class="form-group">
-                        <label>Nome do Produto</label>
-                        <input type="text" name="prod_name_${index}" placeholder="Ex: Camiseta Básica Algodão">
+                        <label>Cores Principais</label>
+                        <input type="text" name="design_colors" placeholder="Ex: Preto e Branco com detalhes em Dourado">
+                        <small class="field-help">Isso define toda a estética e botões.</small>
                     </div>
-                    
-                    <div class="form-grid">
-                        <div class="form-group">
-                            <label>Preço Venda (R$)</label>
-                            <input type="number" name="prod_price_${index}" placeholder="49.90">
-                        </div>
-                        <div class="form-group">
-                            <label>Categoria</label>
-                            <input type="text" name="prod_cat_${index}" placeholder="Ex: Masculino > Camisetas">
-                        </div>
+                    <div class="form-group">
+                        <label>Estilo Visual</label>
+                        <select name="design_style">
+                            <option value="minimalista">Minimalista (Clean)</option>
+                            <option value="urbano">Urbano / Streetwear</option>
+                            <option value="premium">Premium / Elegante</option>
+                            <option value="divertido">Divertido / Colorido</option>
+                        </select>
                     </div>
+                </div>
+                <div class="form-group">
+                    <label>Sites de Referência (Inspiração/Concorrentes)</label>
+                    <textarea name="design_refs" placeholder="Cole os links aqui..."></textarea>
+                </div>
+            </div>
+        </details>
 
-                    <div class="form-grid">
-                        <div class="form-group">
-                            <label>Variações de Tamanho</label>
-                            <input type="text" name="prod_sizes_${index}" placeholder="P, M, G, GG">
-                        </div>
-                        <div class="form-group">
-                            <label>Variações de Cor</label>
-                            <input type="text" name="prod_colors_${index}" placeholder="Preto, Branco, Azul">
-                        </div>
+        <details class="section-card">
+            <summary>
+                <div class="section-title"><span class="step-icon">7</span> Versão Mobile</div>
+                <i class="ph ph-caret-down"></i>
+            </summary>
+            <div class="section-content">
+                <div class="objective-box">
+                    <strong>Objetivo:</strong> Garantir boa experiência no celular (onde ocorrem a maioria das vendas).
+                </div>
+                <div class="checkbox-grid">
+                    <label class="checkbox-card"><input type="checkbox" name="mob_first" checked><div class="cb-content"><strong>Mobile-First</strong><span>Site pensado p/ tela pequena</span></div></label>
+                    <label class="checkbox-card"><input type="checkbox" name="mob_btn"><div class="cb-content"><strong>Botões Grandes</strong><span>Fácil de clicar com o dedo</span></div></label>
+                    <label class="checkbox-card"><input type="checkbox" name="mob_simple_check"><div class="cb-content"><strong>Checkout Simples</strong><span>Menos campos para preencher</span></div></label>
+                </div>
+            </div>
+        </details>
+
+        <details class="section-card">
+            <summary>
+                <div class="section-title"><span class="step-icon">8</span> Páginas Obrigatórias</div>
+                <i class="ph ph-caret-down"></i>
+            </summary>
+            <div class="section-content">
+                <div class="objective-box">
+                    <strong>Objetivo:</strong> Definir a estrutura de navegação do site.
+                </div>
+                <div class="checkbox-grid">
+                    <label class="checkbox-card"><input type="checkbox" checked disabled><div class="cb-content"><strong>Home</strong><span>Vitrine principal</span></div></label>
+                    <label class="checkbox-card"><input type="checkbox" checked disabled><div class="cb-content"><strong>Produto</strong><span>Detalhes e compra</span></div></label>
+                    <label class="checkbox-card"><input type="checkbox" name="pg_about"><div class="cb-content"><strong>Sobre Nós</strong><span>História da marca</span></div></label>
+                    <label class="checkbox-card"><input type="checkbox" name="pg_contact"><div class="cb-content"><strong>Contato</strong><span>WhatsApp, Email</span></div></label>
+                    <label class="checkbox-card"><input type="checkbox" name="pg_policy" checked><div class="cb-content"><strong>Políticas</strong><span>Trocas, Privacidade (Lei)</span></div></label>
+                </div>
+            </div>
+        </details>
+
+        <details class="section-card">
+            <summary>
+                <div class="section-title"><span class="step-icon">9</span> Segurança</div>
+                <i class="ph ph-caret-down"></i>
+            </summary>
+            <div class="section-content">
+                <div class="objective-box">
+                    <strong>Objetivo:</strong> Passar confiança para o cliente digitar o cartão.
+                </div>
+                <div class="checkbox-grid">
+                    <label class="checkbox-card"><input type="checkbox" checked disabled><div class="cb-content"><strong>SSL (HTTPS)</strong><span>Cadeado de segurança (Obrigatório)</span></div></label>
+                    <label class="checkbox-card"><input type="checkbox" name="sec_lgpd" checked><div class="cb-content"><strong>LGPD</strong><span>Aviso de Cookies/Dados</span></div></label>
+                    <label class="checkbox-card"><input type="checkbox" name="sec_backup"><div class="cb-content"><strong>Backups</strong><span>Cópias de segurança automáticas</span></div></label>
+                </div>
+            </div>
+        </details>
+
+        <details class="section-card">
+            <summary>
+                <div class="section-title"><span class="step-icon">10</span> Marketing e Crescimento</div>
+                <i class="ph ph-caret-down"></i>
+            </summary>
+            <div class="section-content">
+                <div class="objective-box">
+                    <strong>Objetivo:</strong> Ferramentas para vender mais e medir resultados.
+                </div>
+                <div class="checkbox-grid">
+                    <label class="checkbox-card"><input type="checkbox" name="mkt_insta"><div class="cb-content"><strong>Instagram</strong><span>Sacolinha/Integração</span></div></label>
+                    <label class="checkbox-card"><input type="checkbox" name="mkt_whats"><div class="cb-content"><strong>WhatsApp</strong><span>Botão flutuante</span></div></label>
+                    <label class="checkbox-card"><input type="checkbox" name="mkt_pixel"><div class="cb-content"><strong>Pixel Facebook</strong><span>Rastrear anúncios</span></div></label>
+                    <label class="checkbox-card"><input type="checkbox" name="mkt_seo"><div class="cb-content"><strong>SEO Básico</strong><span>Otimização p/ Google</span></div></label>
+                </div>
+            </div>
+        </details>
+
+        <details class="section-card">
+            <summary>
+                <div class="section-title"><span class="step-icon">11</span> Domínio e Hospedagem</div>
+                <i class="ph ph-caret-down"></i>
+            </summary>
+            <div class="section-content">
+                <div class="objective-box">
+                    <strong>Objetivo:</strong> Colocar o site no ar (Endereço e Servidor).
+                </div>
+                <div class="form-group">
+                    <label>Situação do Domínio (www.suamarca.com.br)</label>
+                    <select name="infra_domain">
+                        <option value="has">Já possuo o domínio</option>
+                        <option value="need">Preciso registrar (Custo anual)</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label>Hospedagem / Plataforma</label>
+                    <select name="infra_host">
+                        <option value="has">Já tenho contratado</option>
+                        <option value="need">Preciso de indicação/contratação</option>
+                    </select>
+                </div>
+            </div>
+        </details>
+
+        <details class="section-card">
+            <summary>
+                <div class="section-title"><span class="step-icon">12</span> Manutenção (Pós-lançamento)</div>
+                <i class="ph ph-caret-down"></i>
+            </summary>
+            <div class="section-content">
+                <div class="objective-box">
+                    <strong>Objetivo:</strong> Definir quem cuidará do site após ele estar pronto.
+                </div>
+                <div class="checkbox-grid">
+                    <label class="checkbox-card"><input type="checkbox" name="man_prods"><div class="cb-content"><strong>Cadastro Produtos</strong><span>Quem cadastra novidades?</span></div></label>
+                    <label class="checkbox-card"><input type="checkbox" name="man_prices"><div class="cb-content"><strong>Atualização Preços</strong><span>Quem cuida das promoções?</span></div></label>
+                    <label class="checkbox-card"><input type="checkbox" name="man_support"><div class="cb-content"><strong>Suporte Técnico</strong><span>Mensalidade para correções</span></div></label>
+                    <label class="checkbox-card"><input type="checkbox" name="man_train"><div class="cb-content"><strong>Treinamento</strong><span>Ensinar equipe a usar</span></div></label>
+                </div>
+            </div>
+        </details>
+
+        <details class="section-card">
+            <summary>
+                <div class="section-title"><span class="step-icon">13</span> Aprovação Final</div>
+                <i class="ph ph-caret-down"></i>
+            </summary>
+            <div class="section-content">
+                <div class="objective-box">
+                    <strong>Objetivo:</strong> Evitar erros e retrabalho após publicar.
+                </div>
+                <div class="form-group">
+                    <label>Observações Finais</label>
+                    <textarea name="final_obs" rows="3"></textarea>
+                </div>
+                <label class="checkbox-card">
+                    <input type="checkbox" name="final_check" required>
+                    <div class="cb-content">
+                        <strong>Estou ciente</strong>
+                        <span>Declaro que revisei textos e requisitos acima.</span>
                     </div>
-                `;
+                </label>
+            </div>
+        </details>
+
+        <div class="footer-actions">
+            <button type="button" id="btn-export-json" class="btn btn-secondary"><i class="ph ph-code"></i> JSON</button>
+            <button type="button" id="btn-print" class="btn btn-primary"><i class="ph ph-file-pdf"></i> Imprimir / PDF</button>
+        </div>
+
+    </form>
+</main>
+
+<script>
+    document.addEventListener('DOMContentLoaded', () => {
+        const form = document.getElementById('briefingForm');
+        const productsContainer = document.getElementById('products-container');
+        const progressBar = document.getElementById('prog-bar');
+        const progressText = document.getElementById('prog-text');
+
+        // === 1. Lógica de Produtos (Agora com descrições detalhadas) ===
+        function createProductField(id) {
+            const div = document.createElement('div');
+            div.className = 'product-item';
+            div.innerHTML = `
+                <button type="button" class="remove-prod" title="Remover"><i class="ph ph-x"></i></button>
+                <h4 style="margin-bottom:1rem; color:var(--primary);">Produto Exemplo</h4>
                 
-                // Adicionar listener de remoção no botão criado
-                div.querySelector('.remove-product').addEventListener('click', () => {
-                    div.remove();
-                    updateProgress();
-                });
+                <div class="form-group">
+                    <label>Nome do Produto</label>
+                    <input type="text" name="prod_name_${id}" placeholder="Ex: Camiseta Oversized Preta">
+                </div>
 
-                return div;
-            }
+                <div class="form-grid">
+                    <div class="form-group">
+                        <label>Preço (R$)</label>
+                        <input type="number" name="prod_price_${id}">
+                        <small class="field-help">Valor normal. Se tiver promoção, indicar abaixo.</small>
+                    </div>
+                    <div class="form-group">
+                        <label>Promoção?</label>
+                        <select name="prod_promo_${id}">
+                            <option value="no">Não</option>
+                            <option value="yes">Sim (Informar preço 'De/Por')</option>
+                        </select>
+                    </div>
+                </div>
 
-            document.getElementById('add-product-btn').addEventListener('click', () => {
-                const index = Date.now();
-                productsContainer.appendChild(createProductField(index));
+                <div class="form-group">
+                    <label>Descrição Curta</label>
+                    <input type="text" name="prod_desc_short_${id}" placeholder="1 frase para listagem">
+                    <small class="field-help">Ex: "Camiseta confortável em algodão premium".</small>
+                </div>
+
+                <div class="form-group">
+                    <label>Descrição Completa</label>
+                    <textarea name="prod_desc_long_${id}" rows="3"></textarea>
+                    <small class="field-help">Detalhes de material, modelagem e indicação de uso.</small>
+                </div>
+
+                <div class="form-grid">
+                    <div class="form-group">
+                        <label>Tamanhos</label>
+                        <input type="text" name="prod_sizes_${id}" placeholder="PP, P, M, G, GG">
+                    </div>
+                    <div class="form-group">
+                        <label>Cores</label>
+                        <input type="text" name="prod_colors_${id}" placeholder="Preto, Branco, Verde">
+                    </div>
+                </div>
+
+                <div class="form-grid">
+                    <div class="form-group">
+                        <label>Estoque Inicial</label>
+                        <input type="number" name="prod_stock_${id}" placeholder="Qtd real">
+                    </div>
+                    <div class="form-group">
+                        <label>Tabela de Medidas?</label>
+                        <select name="prod_measures_${id}">
+                            <option value="yes">Sim, tenho a imagem</option>
+                            <option value="no">Não tenho (Essencial para evitar trocas)</option>
+                        </select>
+                    </div>
+                </div>
+            `;
+            
+            div.querySelector('.remove-prod').addEventListener('click', () => {
+                div.remove();
                 updateProgress();
             });
+            return div;
+        }
 
-            // === 3. Persistência (LocalStorage) ===
-            function saveToLocal() {
-                const formData = new FormData(form);
-                const data = {};
-                formData.forEach((value, key) => {
-                    // Ignora arquivos no localstorage
-                    if(value instanceof File) return;
-                    data[key] = value;
-                });
-                
-                // Salvar estado dos checkboxes manualmente pois FormData lida diferente com múltiplos
-                const checkboxes = form.querySelectorAll('input[type="checkbox"]');
-                const checkedIds = [];
-                checkboxes.forEach((cb, i) => {
-                    if(cb.checked) {
-                        // Usamos name+index como identificador se não houver ID
-                        checkedIds.push({name: cb.name, index: i});
-                    }
-                });
-                data['_checkboxes'] = checkedIds;
-
-                // Salvar HTML dos produtos extras para recriá-los
-                // Simplificação: Apenas salvamos quantos produtos extras existem
-                // Num app real, salvaríamos o array de produtos em JSON
-                
-                localStorage.setItem(STORAGE_KEY, JSON.stringify(data));
-                
-                const btnSave = document.getElementById('btn-save');
-                const originalHtml = btnSave.innerHTML;
-                btnSave.innerHTML = '<i class="ph ph-check"></i> Salvo!';
-                setTimeout(() => btnSave.innerHTML = originalHtml, 2000);
-            }
-
-            function loadFromLocal() {
-                const saved = localStorage.getItem(STORAGE_KEY);
-                if (saved) {
-                    const data = JSON.parse(saved);
-                    
-                    // 1. Restaurar textos
-                    Object.keys(data).forEach(key => {
-                        if(key === '_checkboxes') return;
-                        const input = form.querySelector(`[name="${key}"]`);
-                        if (input && input.type !== 'file' && input.type !== 'checkbox' && input.type !== 'radio') {
-                            input.value = data[key];
-                        }
-                        if(input && input.type === 'radio' && input.value === data[key]) {
-                            input.checked = true;
-                        }
-                    });
-
-                    // 2. Restaurar Checkboxes
-                    if(data['_checkboxes']) {
-                        const checkboxes = form.querySelectorAll('input[type="checkbox"]');
-                        // Reset all first
-                        checkboxes.forEach(cb => cb.checked = false);
-                        
-                        data['_checkboxes'].forEach(item => {
-                            // Tenta achar pelo nome e indice aproximado
-                            const matches = form.querySelectorAll(`input[name="${item.name}"]`);
-                            if(matches[item.index]) matches[item.index].checked = true;
-                        });
-                    }
-
-                    updateProgress();
-                } else {
-                    // Se não tiver nada salvo, inicia com 1 produto vazio
-                    if(productsContainer.children.length === 0) {
-                        productsContainer.appendChild(createProductField(Date.now()));
-                    }
-                }
-            }
-
-            // Event Listeners
-            form.addEventListener('input', updateProgress);
-            form.addEventListener('change', updateProgress); // Para selects e checkboxes
-            
-            document.getElementById('btn-save').addEventListener('click', saveToLocal);
-            
-            document.getElementById('btn-reset').addEventListener('click', () => {
-                if(confirm('Tem certeza? Isso apagará todos os dados salvos.')) {
-                    localStorage.removeItem(STORAGE_KEY);
-                    window.location.reload();
-                }
-            });
-
-            document.getElementById('btn-export-json').addEventListener('click', () => {
-                const formData = new FormData(form);
-                const object = {};
-                formData.forEach((value, key) => object[key] = value);
-                
-                const json = JSON.stringify(object, null, 2);
-                const blob = new Blob([json], {type: "application/json"});
-                const url = URL.createObjectURL(blob);
-                
-                const a = document.createElement('a');
-                a.href = url;
-                a.download = `briefing-ecommerce-${new Date().toISOString().slice(0,10)}.json`;
-                a.click();
-            });
-
-            document.getElementById('btn-export-pdf').addEventListener('click', () => {
-                document.querySelectorAll('details').forEach(d => d.open = true);
-                window.print();
-            });
-
-            // Init
-            loadFromLocal();
-            // Fallback caso loadFromLocal não adicione produto (se localstorage estiver vazio mas função falhar)
-            if(productsContainer.children.length === 0) {
-                productsContainer.appendChild(createProductField(Date.now()));
-            }
+        document.getElementById('add-prod-btn').addEventListener('click', () => {
+            productsContainer.appendChild(createProductField(Date.now()));
+            updateProgress();
         });
-    </script>
+
+        // Adiciona 1 produto inicial
+        if(productsContainer.children.length === 0) {
+            productsContainer.appendChild(createProductField(Date.now()));
+        }
+
+        // === 2. Progresso ===
+        function updateProgress() {
+            const inputs = form.querySelectorAll('input, textarea, select');
+            let total = 0, filled = 0;
+
+            inputs.forEach(input => {
+                if(input.type === 'hidden' || input.type === 'button') return;
+                
+                // Checkboxes contam como 1 grupo
+                if(input.type === 'checkbox' || input.type === 'radio') {
+                    if(input.checked) filled++;
+                    total++; // Simplificação: conta cada opção como um passo
+                    return;
+                }
+                
+                total++;
+                if(input.value.trim() !== '') filled++;
+            });
+
+            const pct = total === 0 ? 0 : Math.round((filled/total)*100);
+            progressBar.style.width = `${pct}%`;
+            progressText.innerText = `${pct}%`;
+        }
+
+        form.addEventListener('input', updateProgress);
+        form.addEventListener('change', updateProgress);
+
+        // === 3. Ações de Botões ===
+        document.getElementById('btn-print').addEventListener('click', () => {
+            document.querySelectorAll('details').forEach(d => d.open = true);
+            window.print();
+        });
+
+        document.getElementById('btn-save').addEventListener('click', () => {
+            alert('Dados salvos no navegador (Simulação)!');
+            // Em produção: localStorage.setItem(...)
+        });
+        
+        document.getElementById('btn-clear').addEventListener('click', () => {
+             if(confirm('Limpar tudo?')) location.reload();
+        });
+        
+        document.getElementById('btn-export-json').addEventListener('click', () => {
+            const formData = new FormData(form);
+            const data = {};
+            formData.forEach((v, k) => data[k] = v);
+            const blob = new Blob([JSON.stringify(data, null, 2)], {type:'application/json'});
+            const a = document.createElement('a');
+            a.href = URL.createObjectURL(blob);
+            a.download = 'briefing-completo.json';
+            a.click();
+        });
+    });
+</script>
 </body>
 </html>
 
